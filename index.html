@@ -143,7 +143,6 @@
     color:var(--blue-deep); letter-spacing:.02em; padding:7px 14px; border:1px solid var(--line-strong); border-radius:var(--pill); background:var(--surface); box-shadow:var(--shadow-sm); }
   .eyebrow .live{ width:8px; height:8px; border-radius:50%; background:var(--wa); box-shadow:0 0 0 0 rgba(37,211,102,.6); animation:livePulse 2s infinite; }
   .hero h1{ font-size:clamp(2.5rem,6.2vw,4.5rem); font-weight:700; line-height:1.14; margin:22px 0 0; padding-bottom:.12em; }
-  .hero h1 .w{ display:inline-block; padding-bottom:.08em; }
   .hero p.sub{ color:var(--muted); font-size:clamp(1.05rem,2.4vw,1.22rem); max-width:40ch; margin-top:22px; }
   .hero-actions{ display:flex; flex-wrap:wrap; gap:14px; margin-top:34px; }
   .hero-trust{ display:flex; align-items:center; gap:12px; margin-top:26px; color:var(--muted); font-size:.92rem; }
@@ -155,9 +154,6 @@
   .hero [data-load="1"]{ animation-delay:.05s; } .hero [data-load="2"]{ animation-delay:.16s; }
   .hero [data-load="3"]{ animation-delay:.40s; } .hero [data-load="4"]{ animation-delay:.52s; }
   .hero [data-load="5"]{ animation-delay:.64s; }
-  /* reveal palabra por palabra del título */
-  .hero h1 .w{ opacity:0; transform:translateY(24px); animation:wordrise .7s var(--e-out) forwards; animation-delay:calc(var(--i) * 55ms + .18s); }
-  @keyframes wordrise{ to{ opacity:1; transform:none; } }
 
   /* showcase = arte de marca (sin foto), con tilt 3D */
   .hero-visual{ position:relative; perspective:1100px; }
@@ -368,7 +364,7 @@
   @media (prefers-reduced-motion:reduce){
     *{ animation:none !important; transition:none !important; scroll-behavior:auto !important; }
     .reveal{ opacity:1; transform:none; }
-    .hero [data-load], .hero h1 .w{ opacity:1; transform:none; }
+    .hero [data-load]{ opacity:1; transform:none; }
     .progress{ display:none; }
   }
 </style>
@@ -418,11 +414,7 @@
     <div class="hero-grid">
       <div class="hero-copy">
         <span class="eyebrow" data-load="1"><span class="live"></span> Agencia boutique · Cupos limitados este mes</span>
-        <h1 data-load="2" aria-label="Tu negocio, en la cima de lo digital.">
-          <span class="w" style="--i:0">Tu</span> <span class="w" style="--i:1">negocio,</span>
-          <span class="grad-text"><span class="w" style="--i:2">en</span> <span class="w" style="--i:3">la</span> <span class="w" style="--i:4">cima</span></span>
-          <span class="w" style="--i:5">de</span> <span class="w" style="--i:6">lo</span> <span class="w" style="--i:7">digital.</span>
-        </h1>
+        <h1 data-load="2">Tu negocio, <span class="grad-text">en la cima</span> de lo digital.</h1>
         <p class="sub" data-load="3">Diseñamos webs que venden, automatizamos lo que te quita tiempo y escalamos tus ventas con Meta Ads. Tu primera entrega, en 48 horas.</p>
         <div class="hero-actions" data-load="4">
           <a href="https://wa.me/5491125449977?text=Hola%20CimaSites!%20Quiero%20empezar%20mi%20proyecto." target="_blank" rel="noopener" class="btn btn-wa" data-magnetic>
