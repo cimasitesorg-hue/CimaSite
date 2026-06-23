@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CimaSites | Webs express, automatizaciones y Meta Ads</title>
+<meta name="description" content="Agencia boutique de soluciones digitales. Sitios web con entregas en 48hs, automatizaciones y campañas de Meta Ads con atención ultra-personalizada." />
+
+<meta property="og:title" content="CimaSites | Soluciones digitales a medida" />
+<meta property="og:description" content="Webs express en 48hs, automatizaciones y Meta Ads. Atención boutique, resultados tangibles." />
+<meta property="og:type" content="website" />
+
+<!-- Favicon: logo fiel (teja redondeada + pico bicolor) -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='2' y='2' width='96' height='96' rx='26' fill='%23E6F0FC'/%3E%3Cpolygon points='50,28 39.1,47 60.9,47' fill='%234A90E2'/%3E%3Cpolygon points='39.1,47 60.9,47 76,74 24,74' fill='%231B5BA8'/%3E%3C/svg%3E" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+<style>
+  /* ===========================================================
+     TOKENS  -  paleta 100% del logo (celeste claro + 2 azules)
+  =========================================================== */
+  :root{
+    --bg:           #F2F7FE;   /* casi blanco con tinte celeste */
+    --bg-2:         #E6F0FC;   /* celeste del fondo del logo */
+    --surface:      #FFFFFF;
+    --surface-2:    #F7FAFF;
+    --line:         rgba(27,91,168,.13);
+    --line-strong:  rgba(27,91,168,.24);
+
+    --blue:         #2E7BD6;   /* azul principal */
+    --blue-bright:  #4A90E2;   /* triángulo superior del logo */
+    --blue-deep:    #1B5BA8;   /* base del logo */
+
+    --text:         #102745;   /* navy profundo */
+    --muted:        #51647F;
+    --muted-2:      #8395AD;
+    --wa:           #25D366;
+
+    --r-sm: 10px; --r-md: 16px; --r-lg: 24px; --pill: 999px;
+    --shadow:      0 22px 55px -22px rgba(27,91,168,.30);
+    --shadow-sm:   0 10px 28px -14px rgba(27,91,168,.28);
+    --shadow-blue: 0 18px 44px -14px rgba(46,123,214,.55);
+
+    /* curvas fuertes (Emil) */
+    --e-out: cubic-bezier(.23,1,.32,1);
+    --e-io:  cubic-bezier(.77,0,.175,1);
+    --maxw: 1200px;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:"Manrope",system-ui,-apple-system,sans-serif;
+    line-height:1.6; overflow-x:hidden; -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{ font-family:"Space Grotesk",system-ui,sans-serif; line-height:1.07; letter-spacing:-.02em; }
+  a{ color:inherit; text-decoration:none; }
+  img,svg{ display:block; max-width:100%; }
+  ::selection{ background:var(--blue-bright); color:#fff; }
+
+  .wrap{ width:100%; max-width:var(--maxw); margin-inline:auto; padding-inline:20px; }
+  .section{ padding-block:clamp(64px,11vw,128px); position:relative; }
+  .accent{ color:var(--blue); }
+  .grad-text{ background:linear-gradient(100deg,var(--blue-bright),var(--blue) 50%,var(--blue-deep)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+
+  /* ===========================================================
+     SCROLL PROGRESS BAR  (CSS scroll-driven; sin listeners)
+  =========================================================== */
+  .progress{ position:fixed; inset:0 0 auto 0; height:3px; z-index:80; transform-origin:0 50%; transform:scaleX(0);
+    background:linear-gradient(90deg,var(--blue-bright),var(--blue-deep)); }
+  @supports (animation-timeline: scroll()){
+    .progress{ animation:barGrow linear both; animation-timeline:scroll(root); }
+    @keyframes barGrow{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
+  }
+
+  /* ===========================================================
+     LOGO  (fiel al asset: teja redondeada + pico bicolor)
+  =========================================================== */
+  .logo{ width:var(--ls,38px); height:var(--ls,38px); flex:none; }
+  .logo .tile{ transform-origin:center; }
+  .logo .p-top{ transform-origin:50% 60%; }
+  .logo .p-bot{ transform-origin:50% 60%; }
+  /* construcción al cargar */
+  .logo.build .tile{ animation:tileIn .6s var(--e-out) both; }
+  .logo.build .p-bot{ animation:pcUp .6s var(--e-out) .18s both; }
+  .logo.build .p-top{ animation:pcUp .6s var(--e-out) .32s both; }
+  @keyframes tileIn{ from{ opacity:0; transform:scale(.7); } to{ opacity:1; transform:scale(1); } }
+  @keyframes pcUp{ from{ opacity:0; transform:translateY(14px) scale(.9); } to{ opacity:1; transform:none; } }
+
+  /* ===========================================================
+     BUTTONS
+  =========================================================== */
+  .btn{ display:inline-flex; align-items:center; gap:10px; justify-content:center;
+    font-family:"Space Grotesk",sans-serif; font-weight:600; font-size:1rem;
+    padding:14px 24px; border-radius:var(--pill); border:1px solid transparent; cursor:pointer; white-space:nowrap;
+    transition:transform .16s var(--e-out), box-shadow .25s var(--e-out), background .25s var(--e-out), border-color .25s var(--e-out), color .2s; will-change:transform; }
+  .btn svg{ width:19px; height:19px; flex:none; }
+  .btn:active{ transform:scale(.97); }
+  .btn-primary{ background:linear-gradient(120deg,var(--blue-bright),var(--blue-deep)); color:#fff; box-shadow:var(--shadow-blue); }
+  .btn-ghost{ background:var(--surface); color:var(--text); border-color:var(--line-strong); box-shadow:var(--shadow-sm); }
+  .btn-wa{ background:var(--wa); color:#fff; box-shadow:0 16px 38px -14px rgba(37,211,102,.6); }
+  @media (hover:hover) and (pointer:fine){
+    .btn-primary:hover{ box-shadow:0 24px 54px -14px rgba(46,123,214,.66); }
+    .btn-ghost:hover{ border-color:var(--blue); color:var(--blue); transform:translateY(-2px); }
+    .btn-wa:hover{ box-shadow:0 22px 46px -12px rgba(37,211,102,.7); }
+  }
+
+  /* ===========================================================
+     NAV
+  =========================================================== */
+  header.nav{ position:fixed; inset:0 0 auto 0; z-index:60; height:72px; display:flex; align-items:center;
+    transition:background .35s var(--e-out), border-color .35s var(--e-out), box-shadow .35s var(--e-out); border-bottom:1px solid transparent; }
+  header.nav.scrolled{ background:rgba(242,247,254,.8); backdrop-filter:blur(16px) saturate(160%); -webkit-backdrop-filter:blur(16px) saturate(160%);
+    border-bottom-color:var(--line); box-shadow:0 6px 24px -16px rgba(27,91,168,.35); }
+  .nav-inner{ width:100%; max-width:var(--maxw); margin-inline:auto; padding-inline:20px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+  .brand{ display:flex; align-items:center; gap:11px; font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:1.18rem; letter-spacing:-.01em; }
+  .nav-links{ display:flex; align-items:center; gap:34px; }
+  .nav-links a{ font-size:.95rem; color:var(--muted); font-weight:600; position:relative; transition:color .2s; }
+  .nav-links a::after{ content:""; position:absolute; left:0; bottom:-6px; height:2px; width:0; background:var(--blue); transition:width .3s var(--e-out); border-radius:2px; }
+  @media (hover:hover){ .nav-links a:hover{ color:var(--text); } .nav-links a:hover::after{ width:100%; } }
+  .nav-cta{ display:flex; align-items:center; gap:14px; }
+  .burger{ display:none; flex-direction:column; gap:5px; background:none; border:0; cursor:pointer; padding:8px; }
+  .burger span{ width:24px; height:2px; background:var(--text); border-radius:2px; transition:transform .3s var(--e-out), opacity .3s; }
+  .burger.open span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+  .burger.open span:nth-child(2){ opacity:0; }
+  .burger.open span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+
+  .mobile-menu{ position:fixed; inset:72px 0 0 0; z-index:55; background:rgba(242,247,254,.97); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    display:flex; flex-direction:column; gap:6px; padding:28px 24px; transform:translateY(-12px); opacity:0; pointer-events:none; transition:opacity .3s var(--e-out), transform .3s var(--e-out); }
+  .mobile-menu.open{ opacity:1; transform:translateY(0); pointer-events:auto; }
+  .mobile-menu a:not(.btn){ font-family:"Space Grotesk",sans-serif; font-size:1.4rem; font-weight:600; padding:14px 0; border-bottom:1px solid var(--line); }
+  .mobile-menu .btn{ margin-top:18px; }
+
+  /* ===========================================================
+     HERO
+  =========================================================== */
+  .hero{ position:relative; min-height:100dvh; display:flex; align-items:center; padding-top:96px; padding-bottom:48px; overflow:hidden; }
+  .hero-grid{ display:grid; grid-template-columns:1.05fr .95fr; gap:clamp(32px,5vw,72px); align-items:center; width:100%; }
+  .eyebrow{ display:inline-flex; align-items:center; gap:9px; font-family:"Space Grotesk",sans-serif; font-size:.82rem; font-weight:600;
+    color:var(--blue-deep); letter-spacing:.02em; padding:7px 14px; border:1px solid var(--line-strong); border-radius:var(--pill); background:var(--surface); box-shadow:var(--shadow-sm); }
+  .eyebrow .live{ width:8px; height:8px; border-radius:50%; background:var(--wa); box-shadow:0 0 0 0 rgba(37,211,102,.6); animation:livePulse 2s infinite; }
+  .hero h1{ font-size:clamp(2.5rem,6.2vw,4.5rem); font-weight:700; margin:22px 0 0; }
+  .hero h1 .w{ display:inline-block; }
+  .hero p.sub{ color:var(--muted); font-size:clamp(1.05rem,2.4vw,1.22rem); max-width:40ch; margin-top:22px; }
+  .hero-actions{ display:flex; flex-wrap:wrap; gap:14px; margin-top:34px; }
+  .hero-trust{ display:flex; align-items:center; gap:12px; margin-top:26px; color:var(--muted); font-size:.92rem; }
+  .stars{ display:flex; gap:2px; color:#F5A623; }
+  .stars svg{ width:16px; height:16px; }
+
+  /* entrada escalonada del hero */
+  .hero [data-load]{ opacity:0; transform:translateY(26px); animation:rise .8s var(--e-out) forwards; }
+  .hero [data-load="1"]{ animation-delay:.05s; } .hero [data-load="2"]{ animation-delay:.16s; }
+  .hero [data-load="3"]{ animation-delay:.40s; } .hero [data-load="4"]{ animation-delay:.52s; }
+  .hero [data-load="5"]{ animation-delay:.64s; }
+  /* reveal palabra por palabra del título */
+  .hero h1 .w{ opacity:0; transform:translateY(24px); animation:wordrise .7s var(--e-out) forwards; animation-delay:calc(var(--i) * 55ms + .18s); }
+  @keyframes wordrise{ to{ opacity:1; transform:none; } }
+
+  /* showcase = arte de marca (sin foto), con tilt 3D */
+  .hero-visual{ position:relative; perspective:1100px; }
+  .showcase{ position:relative; aspect-ratio:5/5.1; border-radius:var(--r-lg); border:1px solid var(--line-strong); background:var(--surface);
+    overflow:hidden; box-shadow:var(--shadow); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px; padding:38px;
+    transform-style:preserve-3d; transition:transform .4s var(--e-out); will-change:transform; }
+  .sc-grid{ position:absolute; inset:0; opacity:.7;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px); background-size:36px 36px;
+    -webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 42%,#000,transparent 80%); mask-image:radial-gradient(ellipse 72% 70% at 50% 42%,#000,transparent 80%); }
+  .sc-glow{ position:absolute; top:10%; width:62%; aspect-ratio:1; border-radius:50%; background:radial-gradient(circle,var(--blue-bright),transparent 62%); filter:blur(52px); opacity:.4; animation:scpulse 5s ease-in-out infinite; }
+  .sc-logo{ position:relative; width:46%; max-width:190px; filter:drop-shadow(0 16px 34px rgba(46,123,214,.32)); animation:floaty 5.5s ease-in-out infinite; transform:translateZ(60px); }
+  .sc-word{ position:relative; font-family:"Space Grotesk",sans-serif; font-weight:700; letter-spacing:.04em; font-size:1.5rem; color:var(--text); transform:translateZ(40px); }
+  .sc-chips{ position:relative; display:flex; flex-wrap:wrap; gap:10px; justify-content:center; max-width:92%; transform:translateZ(30px); }
+  .sc-chip{ font-family:"Space Grotesk",sans-serif; font-size:.8rem; font-weight:600; color:var(--blue-deep); padding:8px 15px; border-radius:var(--pill); border:1px solid var(--line-strong); background:var(--bg-2); }
+
+  .float-badge{ position:absolute; background:var(--surface); border:1px solid var(--line-strong); border-radius:var(--r-md); padding:12px 16px; box-shadow:var(--shadow); display:flex; align-items:center; gap:11px; z-index:3; }
+  .float-badge .big{ font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:1.25rem; color:var(--blue); line-height:1; }
+  .float-badge small{ color:var(--muted); font-size:.74rem; }
+  .fb-1{ bottom:-20px; left:-22px; animation:floaty 5.5s ease-in-out infinite; }
+  .fb-2{ top:26px; right:-22px; animation:floaty 6.5s ease-in-out infinite .8s; }
+
+  /* fondo decorativo */
+  .glow{ position:absolute; border-radius:50%; filter:blur(90px); pointer-events:none; z-index:-1; }
+  .glow-1{ width:520px; height:520px; background:radial-gradient(circle,rgba(74,144,226,.35),transparent 70%); top:-160px; right:-120px; animation:drift 18s ease-in-out infinite; }
+  .glow-2{ width:440px; height:440px; background:radial-gradient(circle,rgba(46,123,214,.22),transparent 70%); bottom:-200px; left:-140px; animation:drift 22s ease-in-out infinite reverse; }
+  .grid-bg{ position:absolute; inset:0; z-index:-2; opacity:.6;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px); background-size:54px 54px;
+    -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 30%,#000 25%,transparent 72%); mask-image:radial-gradient(ellipse 80% 60% at 50% 30%,#000 25%,transparent 72%); }
+
+  /* ===========================================================
+     MARQUEE  (una sola en toda la página)
+  =========================================================== */
+  .marquee{ border-block:1px solid var(--line); background:var(--surface); overflow:hidden; padding-block:18px; -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent); mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent); }
+  .marquee-track{ display:flex; gap:0; width:max-content; animation:scrollX 26s linear infinite; }
+  .marquee:hover .marquee-track{ animation-play-state:paused; }
+  .marquee-item{ display:inline-flex; align-items:center; gap:14px; padding:0 26px; font-family:"Space Grotesk",sans-serif; font-weight:600; font-size:1.05rem; color:var(--muted); white-space:nowrap; }
+  .marquee-item svg{ width:18px; height:18px; flex:none; }
+
+  /* ===========================================================
+     SECTION HEADERS
+  =========================================================== */
+  .head{ max-width:62ch; }
+  .head h2{ font-size:clamp(2rem,4.6vw,3.1rem); font-weight:700; margin-top:14px; }
+  .head p{ color:var(--muted); font-size:1.1rem; margin-top:16px; }
+  .center{ margin-inline:auto; text-align:center; }
+
+  /* ===========================================================
+     METRICS
+  =========================================================== */
+  .metrics{ border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:var(--bg-2); }
+  .metrics-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+  .metric{ text-align:center; padding:18px 12px; }
+  .metric .num{ font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:clamp(2.3rem,5vw,3.4rem); line-height:1;
+    background:linear-gradient(120deg,var(--blue-bright),var(--blue-deep)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .metric .num .suf{ -webkit-text-fill-color:var(--blue); }
+  .metric .lbl{ color:var(--muted); margin-top:12px; font-size:.95rem; }
+  .metrics-grid .metric:not(:last-child){ border-right:1px solid var(--line-strong); }
+
+  /* ===========================================================
+     SERVICES  (tilt 3D + spotlight + icono animado)
+  =========================================================== */
+  .services{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:54px; perspective:1100px; }
+  .svc{ position:relative; border:1px solid var(--line); border-radius:var(--r-lg); padding:32px; background:var(--surface); box-shadow:var(--shadow-sm); overflow:hidden;
+    transition:transform .4s var(--e-out), box-shadow .4s var(--e-out), border-color .4s var(--e-out); transform-style:preserve-3d; will-change:transform; }
+  .svc::before{ content:""; position:absolute; inset:0; opacity:0; transition:opacity .4s var(--e-out); background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(74,144,226,.14),transparent 60%); }
+  @media (hover:hover) and (pointer:fine){ .svc:hover{ box-shadow:var(--shadow); border-color:var(--line-strong); } .svc:hover::before{ opacity:1; } .svc:hover .ico{ transform:translateZ(30px) rotate(-6deg) scale(1.06); } }
+  .svc.feature{ border-color:var(--line-strong); background:linear-gradient(180deg,var(--surface),var(--surface-2)); }
+  .svc .ico{ width:54px; height:54px; border-radius:14px; display:grid; place-items:center; background:linear-gradient(135deg,var(--blue-bright),var(--blue-deep)); color:#fff; box-shadow:var(--shadow-blue); transition:transform .4s var(--e-out); }
+  .svc .ico svg{ width:27px; height:27px; }
+  .svc h3{ font-size:1.4rem; margin-top:22px; }
+  .svc p{ color:var(--muted); margin-top:12px; font-size:1rem; }
+  .svc .tag{ display:inline-flex; align-items:center; gap:8px; margin-top:20px; font-family:"Space Grotesk",sans-serif; font-size:.82rem; font-weight:600; color:var(--blue-deep); padding:6px 13px; border-radius:var(--pill); background:var(--bg-2); border:1px solid var(--line-strong); }
+  .svc ul{ list-style:none; margin-top:20px; display:grid; gap:10px; }
+  .svc ul li{ display:flex; gap:11px; align-items:flex-start; color:var(--muted); font-size:.95rem; }
+  .svc ul li svg{ width:18px; height:18px; color:var(--blue); flex:none; margin-top:3px; }
+
+  /* ===========================================================
+     ABOUT
+  =========================================================== */
+  .about{ background:var(--bg-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .about-grid{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(36px,6vw,80px); align-items:center; }
+  .about-points{ display:grid; gap:18px; margin-top:30px; }
+  .about-point{ display:flex; gap:16px; align-items:flex-start; }
+  .about-point .n{ font-family:"Space Grotesk",sans-serif; font-weight:700; color:#fff; font-size:1.02rem; flex:none; width:42px; height:42px; border-radius:12px; display:grid; place-items:center; background:linear-gradient(135deg,var(--blue-bright),var(--blue-deep)); box-shadow:var(--shadow-blue); }
+  .about-point h4{ font-family:"Space Grotesk",sans-serif; font-size:1.12rem; font-weight:600; }
+  .about-point p{ color:var(--muted); font-size:.97rem; margin-top:5px; }
+  .about-visual{ position:relative; border-radius:var(--r-lg); overflow:hidden; border:1px solid var(--line-strong); box-shadow:var(--shadow); aspect-ratio:4/4.3; display:grid; place-items:center; background:var(--surface); perspective:1000px; }
+  .ap-logo{ position:relative; width:46%; max-width:200px; margin-bottom:46px; filter:drop-shadow(0 18px 38px rgba(46,123,214,.3)); animation:floaty 6s ease-in-out infinite; }
+  .about-quote{ position:absolute; left:18px; right:18px; bottom:18px; background:var(--surface); border:1px solid var(--line-strong); border-radius:var(--r-md); padding:20px; box-shadow:var(--shadow-sm); }
+  .about-quote p{ font-size:1rem; line-height:1.5; }
+  .about-quote span{ display:block; margin-top:10px; color:var(--muted); font-size:.86rem; }
+
+  /* ===========================================================
+     CONTACT
+  =========================================================== */
+  .contact{ margin-top:54px; display:grid; grid-template-columns:1fr 1fr; gap:clamp(32px,5vw,56px); align-items:start;
+    background:var(--surface); border:1px solid var(--line-strong); border-radius:var(--r-lg); padding:clamp(28px,5vw,52px); box-shadow:var(--shadow); }
+  .contact h3{ font-size:clamp(1.7rem,3.6vw,2.3rem); }
+  .contact p.lead{ color:var(--muted); margin-top:14px; font-size:1.05rem; max-width:42ch; }
+  .contact-channels{ display:grid; gap:14px; margin-top:30px; }
+  .channel{ display:flex; align-items:center; gap:15px; padding:16px 18px; border:1px solid var(--line); border-radius:var(--r-md); background:var(--surface-2); transition:border-color .3s, transform .3s var(--e-out), box-shadow .3s; }
+  @media (hover:hover){ .channel:hover{ border-color:var(--blue); transform:translateX(5px); box-shadow:var(--shadow-sm); } }
+  .channel .ico{ width:46px; height:46px; border-radius:12px; display:grid; place-items:center; color:#fff; flex:none; }
+  .channel.wa .ico{ background:var(--wa); }
+  .channel.mail .ico{ background:linear-gradient(135deg,var(--blue-bright),var(--blue-deep)); }
+  .channel .ico svg{ width:23px; height:23px; }
+  .channel b{ font-family:"Space Grotesk",sans-serif; font-size:1.02rem; }
+  .channel small{ display:block; color:var(--muted); font-size:.85rem; }
+
+  /* form */
+  form{ display:grid; gap:16px; }
+  .field{ display:grid; gap:8px; }
+  .field label{ font-size:.9rem; font-weight:600; color:var(--text); font-family:"Space Grotesk",sans-serif; }
+  .field input, .field textarea{ width:100%; background:var(--surface-2); border:1px solid var(--line-strong); border-radius:var(--r-sm); padding:13px 15px; color:var(--text); font-family:inherit; font-size:1rem; transition:border-color .2s, box-shadow .2s, background .2s; }
+  .field input::placeholder, .field textarea::placeholder{ color:var(--muted-2); }
+  .field input:focus, .field textarea:focus{ outline:none; border-color:var(--blue); background:var(--surface); box-shadow:0 0 0 3px rgba(46,123,214,.16); }
+  .field textarea{ resize:vertical; min-height:104px; }
+  .chips{ display:flex; flex-wrap:wrap; gap:9px; }
+  .chip{ font-family:"Space Grotesk",sans-serif; font-size:.86rem; font-weight:600; color:var(--muted); padding:9px 15px; border-radius:var(--pill); border:1px solid var(--line-strong); background:var(--surface-2); cursor:pointer; transition:all .2s var(--e-out); user-select:none; }
+  .chip:active{ transform:scale(.96); }
+  .chip.active{ color:#fff; background:linear-gradient(120deg,var(--blue-bright),var(--blue-deep)); border-color:transparent; box-shadow:var(--shadow-blue); }
+  .form-actions{ display:grid; gap:10px; margin-top:4px; }
+  .form-note{ font-size:.85rem; color:var(--muted-2); text-align:center; }
+  .form-note a{ color:var(--blue); font-weight:600; }
+
+  /* ===========================================================
+     FOOTER
+  =========================================================== */
+  footer.ft{ border-top:1px solid var(--line); padding-block:54px 36px; background:var(--bg-2); }
+  .ft-grid{ display:flex; justify-content:space-between; align-items:flex-start; gap:40px; flex-wrap:wrap; }
+  .ft .brand{ font-size:1.3rem; }
+  .ft p{ color:var(--muted); font-size:.95rem; margin-top:14px; max-width:34ch; }
+  .ft-links{ display:flex; gap:48px; flex-wrap:wrap; }
+  .ft-col h5{ font-family:"Space Grotesk",sans-serif; font-size:.85rem; text-transform:uppercase; letter-spacing:.08em; color:var(--muted-2); margin-bottom:14px; }
+  .ft-col a{ display:block; color:var(--muted); font-size:.95rem; padding:5px 0; transition:color .2s, transform .2s var(--e-out); }
+  @media (hover:hover){ .ft-col a:hover{ color:var(--blue); transform:translateX(3px); } }
+  .ft-bottom{ margin-top:44px; padding-top:24px; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; color:var(--muted-2); font-size:.85rem; }
+
+  /* ===========================================================
+     FLOATING WHATSAPP
+  =========================================================== */
+  .wa-float{ position:fixed; right:22px; bottom:22px; z-index:70; width:62px; height:62px; border-radius:50%; background:var(--wa);
+    display:grid; place-items:center; box-shadow:0 12px 34px -6px rgba(37,211,102,.55); transition:transform .3s var(--e-out); animation:wa-pulse 2.4s infinite; }
+  @media (hover:hover){ .wa-float:hover{ transform:scale(1.08); } }
+  .wa-float:active{ transform:scale(.95); }
+  .wa-float svg{ width:34px; height:34px; fill:#fff; }
+  .wa-float .tip{ position:absolute; right:74px; top:50%; transform:translateY(-50%) translateX(8px); white-space:nowrap; background:var(--surface); border:1px solid var(--line-strong);
+    color:var(--text); font-size:.85rem; font-weight:600; padding:9px 14px; border-radius:var(--pill); opacity:0; pointer-events:none; transition:opacity .3s, transform .3s var(--e-out); box-shadow:var(--shadow); }
+  @media (hover:hover){ .wa-float:hover .tip{ opacity:1; transform:translateY(-50%) translateX(0); } }
+
+  /* ===========================================================
+     KEYFRAMES
+  =========================================================== */
+  @keyframes wa-pulse{ 0%{ box-shadow:0 12px 34px -6px rgba(37,211,102,.55),0 0 0 0 rgba(37,211,102,.5); } 70%{ box-shadow:0 12px 34px -6px rgba(37,211,102,.55),0 0 0 18px rgba(37,211,102,0); } 100%{ box-shadow:0 12px 34px -6px rgba(37,211,102,.55),0 0 0 0 rgba(37,211,102,0); } }
+  @keyframes livePulse{ 0%{ box-shadow:0 0 0 0 rgba(37,211,102,.55); } 70%{ box-shadow:0 0 0 7px rgba(37,211,102,0); } 100%{ box-shadow:0 0 0 0 rgba(37,211,102,0); } }
+  @keyframes floaty{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-12px); } }
+  @keyframes scpulse{ 0%,100%{ transform:scale(1); opacity:.34; } 50%{ transform:scale(1.14); opacity:.55; } }
+  @keyframes drift{ 0%,100%{ transform:translate(0,0) scale(1); } 50%{ transform:translate(30px,40px) scale(1.12); } }
+  @keyframes rise{ from{ opacity:0; transform:translateY(26px); } to{ opacity:1; transform:translateY(0); } }
+  @keyframes scrollX{ to{ transform:translateX(-50%); } }
+
+  /* scroll reveal (variantes) */
+  .reveal{ opacity:0; transform:translateY(34px); transition:opacity .8s var(--e-out), transform .8s var(--e-out); }
+  .reveal.in{ opacity:1; transform:none; }
+  .reveal.zoom{ transform:scale(.94); }
+  .reveal.left{ transform:translateX(-40px); }
+  .reveal.right{ transform:translateX(40px); }
+  .reveal[data-d="1"]{ transition-delay:.08s; } .reveal[data-d="2"]{ transition-delay:.16s; } .reveal[data-d="3"]{ transition-delay:.24s; }
+
+  /* ===========================================================
+     RESPONSIVE
+  =========================================================== */
+  @media (max-width:980px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .hero-visual{ margin-top:8px; max-width:440px; margin-inline:auto; }
+    .about-grid{ grid-template-columns:1fr; }
+    .contact{ grid-template-columns:1fr; }
+    .services{ grid-template-columns:1fr 1fr; }
+  }
+  @media (max-width:760px){
+    .nav-links, .nav-cta .btn{ display:none; }
+    .burger{ display:flex; }
+    .metrics-grid{ grid-template-columns:1fr 1fr; gap:0; }
+    .metrics-grid .metric{ border-right:1px solid var(--line-strong) !important; border-bottom:1px solid var(--line-strong); }
+    .metrics-grid .metric:nth-child(2n){ border-right:0 !important; }
+    .metrics-grid .metric:nth-last-child(-n+2){ border-bottom:0; }
+    .services{ grid-template-columns:1fr; }
+    .fb-1{ left:-6px; bottom:-14px; } .fb-2{ right:-6px; }
+    .hero h1{ font-size:clamp(2.3rem,10vw,3rem); }
+  }
+
+  /* ===========================================================
+     REDUCED MOTION
+  =========================================================== */
+  @media (prefers-reduced-motion:reduce){
+    *{ animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+    .reveal{ opacity:1; transform:none; }
+    .hero [data-load], .hero h1 .w{ opacity:1; transform:none; }
+    .progress{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"></div>
+
+<!-- ===================== NAV ===================== -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#inicio" class="brand" aria-label="CimaSites inicio">
+      <svg class="logo build" style="--ls:38px" viewBox="0 0 100 100" aria-hidden="true">
+        <rect class="tile" x="2" y="2" width="96" height="96" rx="26" fill="#E6F0FC"/>
+        <polygon class="p-top" points="50,28 39.1,47 60.9,47" fill="#4A90E2"/>
+        <polygon class="p-bot" points="39.1,47 60.9,47 76,74 24,74" fill="#1B5BA8"/>
+      </svg>
+      CimaSites
+    </a>
+    <nav class="nav-links">
+      <a href="#metricas">Resultados</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#contacto" class="btn btn-primary" data-magnetic>Empezar mi proyecto</a>
+      <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#metricas">Resultados</a>
+  <a href="#servicios">Servicios</a>
+  <a href="#nosotros">Nosotros</a>
+  <a href="#contacto">Contacto</a>
+  <a href="#contacto" class="btn btn-primary">Empezar mi proyecto</a>
+</div>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="inicio">
+  <div class="grid-bg"></div>
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow" data-load="1"><span class="live"></span> Agencia boutique · Cupos limitados este mes</span>
+        <h1 data-load="2" aria-label="Tu negocio, en la cima de lo digital.">
+          <span class="w" style="--i:0">Tu</span> <span class="w" style="--i:1">negocio,</span>
+          <span class="grad-text"><span class="w" style="--i:2">en</span> <span class="w" style="--i:3">la</span> <span class="w" style="--i:4">cima</span></span>
+          <span class="w" style="--i:5">de</span> <span class="w" style="--i:6">lo</span> <span class="w" style="--i:7">digital.</span>
+        </h1>
+        <p class="sub" data-load="3">Diseñamos webs que venden, automatizamos lo que te quita tiempo y escalamos tus ventas con Meta Ads. Tu primera entrega, en 48 horas.</p>
+        <div class="hero-actions" data-load="4">
+          <a href="https://wa.me/5491125449977?text=Hola%20CimaSites!%20Quiero%20empezar%20mi%20proyecto." target="_blank" rel="noopener" class="btn btn-wa" data-magnetic>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.821 11.821 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.59 5.355l-.999 3.648 3.909-1.302z"/></svg>
+            Quiero mi web
+          </a>
+          <a href="#servicios" class="btn btn-ghost">Ver servicios</a>
+        </div>
+        <div class="hero-trust" data-load="5">
+          <span class="stars" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+          </span>
+          <span>+80 negocios ya escalaron con nosotros</span>
+        </div>
+      </div>
+
+      <div class="hero-visual" data-load="4">
+        <div class="showcase" data-tilt>
+          <div class="sc-grid"></div>
+          <div class="sc-glow"></div>
+          <svg class="sc-logo" viewBox="0 0 100 100" aria-hidden="true">
+            <rect x="2" y="2" width="96" height="96" rx="26" fill="#E6F0FC"/>
+            <polygon points="50,28 39.1,47 60.9,47" fill="#4A90E2"/>
+            <polygon points="39.1,47 60.9,47 76,74 24,74" fill="#1B5BA8"/>
+          </svg>
+          <span class="sc-word">CimaSites</span>
+          <div class="sc-chips">
+            <span class="sc-chip">Webs express</span>
+            <span class="sc-chip">Automatizaciones</span>
+            <span class="sc-chip">Meta Ads</span>
+          </div>
+        </div>
+        <div class="float-badge fb-1"><span class="big">48h</span><small>Primera entrega<br>lista para vender</small></div>
+        <div class="float-badge fb-2"><span class="big">+42%</span><small>Conversiones<br>en promedio</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MARQUEE ===================== -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marquee">
+    <span class="marquee-item">Diseño web <svg viewBox="0 0 100 100"><polygon points="50,18 36,58 64,58" fill="#4A90E2"/><polygon points="36,58 64,58 80,82 20,82" fill="#1B5BA8"/></svg></span>
+    <span class="marquee-item">Tiendas online <svg viewBox="0 0 100 100"><polygon points="50,18 36,58 64,58" fill="#4A90E2"/><polygon points="36,58 64,58 80,82 20,82" fill="#1B5BA8"/></svg></span>
+    <span class="marquee-item">Automatizaciones <svg viewBox="0 0 100 100"><polygon points="50,18 36,58 64,58" fill="#4A90E2"/><polygon points="36,58 64,58 80,82 20,82" fill="#1B5BA8"/></svg></span>
+    <span class="marquee-item">Meta Ads <svg viewBox="0 0 100 100"><polygon points="50,18 36,58 64,58" fill="#4A90E2"/><polygon points="36,58 64,58 80,82 20,82" fill="#1B5BA8"/></svg></span>
+    <span class="marquee-item">Landing pages <svg viewBox="0 0 100 100"><polygon points="50,18 36,58 64,58" fill="#4A90E2"/><polygon points="36,58 64,58 80,82 20,82" fill="#1B5BA8"/></svg></span>
+    <span class="marquee-item">SEO <svg viewBox="0 0 100 100"><polygon points="50,18 36,58 64,58" fill="#4A90E2"/><polygon points="36,58 64,58 80,82 20,82" fill="#1B5BA8"/></svg></span>
+  </div>
+</div>
+
+<!-- ===================== METRICS ===================== -->
+<section class="section metrics" id="metricas" style="padding-block:54px;">
+  <div class="wrap">
+    <div class="metrics-grid">
+      <div class="metric reveal"><div class="num"><span class="suf">+</span><span class="count" data-to="80">0</span></div><div class="lbl">Proyectos entregados</div></div>
+      <div class="metric reveal" data-d="1"><div class="num"><span class="suf">+</span><span class="count" data-to="42">0</span><span class="suf">%</span></div><div class="lbl">Incremento en ventas</div></div>
+      <div class="metric reveal" data-d="2"><div class="num"><span class="count" data-to="48">0</span><span class="suf">h</span></div><div class="lbl">Entregas express</div></div>
+      <div class="metric reveal" data-d="3"><div class="num"><span class="count" data-to="15">0</span><span class="suf">+</span></div><div class="lbl">Rubros distintos</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SERVICES ===================== -->
+<section class="section" id="servicios">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Qué ofrecemos</span>
+      <h2>Tres pilares para llevar tu negocio <span class="accent">más alto</span>.</h2>
+      <p>No vendemos paquetes genéricos. Armamos la solución exacta que tu negocio necesita para crecer hoy.</p>
+    </div>
+
+    <div class="services">
+      <article class="svc feature reveal" data-tilt>
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <h3>Desarrollo web express</h3>
+        <p>Sitios rápidos, modernos y pensados para convertir visitas en clientes. Tu web online en tiempo récord.</p>
+        <span class="tag">Entregas en 2 días</span>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Diseño a medida, mobile-first</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Optimización SEO y velocidad</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Carga lista para Google</li>
+        </ul>
+      </article>
+
+      <article class="svc reveal" data-d="1" data-tilt>
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3>Automatizaciones</h3>
+        <p>Conectamos tus herramientas para que el trabajo repetitivo se haga solo: respuestas, agendas, seguimientos y reportes.</p>
+        <span class="tag">Menos tareas manuales</span>
+      </article>
+
+      <article class="svc reveal" data-d="2" data-tilt>
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></div>
+        <h3>Campañas de Meta Ads</h3>
+        <p>Publicidad en Instagram y Facebook con estrategia, creatividades y optimización constante para traerte clientes reales.</p>
+        <span class="tag">Pauta que rinde</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section class="section about" id="nosotros">
+  <div class="wrap">
+    <div class="about-grid">
+      <div>
+        <div class="head reveal left">
+          <span class="eyebrow">Quiénes somos</span>
+          <h2>Boutique por decisión, no por tamaño.</h2>
+          <p>No somos una fábrica de webs. Somos un equipo chico que elige trabajar con pocos clientes a la vez, para darle a cada proyecto la atención que una agencia masiva nunca podría.</p>
+        </div>
+        <div class="about-points">
+          <div class="about-point reveal"><span class="n">01</span><div><h4>Hablás con quien hace el trabajo</h4><p>Sin intermediarios ni call centers. Trato directo, respuestas rápidas y decisiones ágiles.</p></div></div>
+          <div class="about-point reveal" data-d="1"><span class="n">02</span><div><h4>Cada proyecto es único</h4><p>Estudiamos tu negocio antes de proponer. Nada de plantillas recicladas: soluciones hechas para vos.</p></div></div>
+          <div class="about-point reveal" data-d="2"><span class="n">03</span><div><h4>Obsesionados con resultados</h4><p>Más consultas, más ventas, menos tiempo perdido. Medimos lo que importa y lo mejoramos.</p></div></div>
+        </div>
+      </div>
+
+      <div class="about-visual reveal right" data-tilt>
+        <div class="sc-grid"></div>
+        <div class="sc-glow"></div>
+        <svg class="ap-logo" viewBox="0 0 100 100" aria-hidden="true">
+          <rect x="2" y="2" width="96" height="96" rx="26" fill="#E6F0FC"/>
+          <polygon points="50,28 39.1,47 60.9,47" fill="#4A90E2"/>
+          <polygon points="39.1,47 60.9,47 76,74 24,74" fill="#1B5BA8"/>
+        </svg>
+        <div class="about-quote">
+          <p>"Preferimos hacer pocas cosas, pero hacerlas impecables. Tu proyecto nunca es 'uno más' en la lista."</p>
+          <span>El equipo de CimaSites</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section class="section" id="contacto">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="eyebrow">Contacto</span>
+      <h2>Llevemos tu negocio <span class="accent">a la cima</span>.</h2>
+      <p>Completá el formulario y se envía directo a nuestro WhatsApp o mail, ya listo. También podés escribirnos por el canal que prefieras. ¿Querés ver casos? Pedinos el portfolio por WhatsApp.</p>
+    </div>
+
+    <div class="contact">
+      <div class="reveal left">
+        <h3>Hablemos por donde te quede cómodo</h3>
+        <p class="lead">Respondemos rápido y sin vueltas. Elegí tu canal favorito.</p>
+        <div class="contact-channels">
+          <a class="channel wa" href="https://wa.me/5491125449977?text=Hola%20CimaSites!%20Quiero%20una%20propuesta." target="_blank" rel="noopener">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.821 11.821 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.59 5.355l-.999 3.648 3.909-1.302z"/></svg></span>
+            <div><b>WhatsApp</b><small>+54 9 11 2544-9977 · respuesta rápida</small></div>
+          </a>
+          <a class="channel mail" href="mailto:cimasitesorg@gmail.com">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
+            <div><b>Email</b><small>cimasitesorg@gmail.com</small></div>
+          </a>
+        </div>
+        <a class="btn btn-ghost" style="margin-top:18px;width:100%;" href="https://wa.me/5491125449977?text=Hola%20CimaSites!%20Me%20gustar%C3%ADa%20ver%20su%20portfolio." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.821 11.821 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.59 5.355l-.999 3.648 3.909-1.302z"/></svg>
+          Pedir el portfolio
+        </a>
+      </div>
+
+      <div class="reveal right">
+        <form id="leadForm" novalidate>
+          <div class="field">
+            <label for="name">Nombre</label>
+            <input id="name" name="name" type="text" placeholder="Tu nombre" required />
+          </div>
+          <div class="field">
+            <label>¿Qué necesitás?</label>
+            <div class="chips" id="svcChips">
+              <span class="chip active" data-val="una web">Una web</span>
+              <span class="chip" data-val="automatizaciones">Automatizaciones</span>
+              <span class="chip" data-val="Meta Ads">Meta Ads</span>
+              <span class="chip" data-val="asesoramiento">Asesoramiento</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="message">Contanos un poco más</label>
+            <textarea id="message" name="message" placeholder="Ej: tengo un local de ropa y quiero vender online..." required></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-wa" style="width:100%;" data-magnetic>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.821 11.821 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.59 5.355l-.999 3.648 3.909-1.302z"/></svg>
+              Enviar por WhatsApp
+            </button>
+            <button type="button" id="sendMail" class="btn btn-ghost" style="width:100%;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+              Prefiero enviarlo por mail
+            </button>
+          </div>
+          <p class="form-note">Se abre la app con tu mensaje ya escrito. Solo tocás <b>enviar</b>.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-grid">
+      <div>
+        <a href="#inicio" class="brand">
+          <svg class="logo" style="--ls:38px" viewBox="0 0 100 100" aria-hidden="true">
+            <rect x="2" y="2" width="96" height="96" rx="26" fill="#E6F0FC"/>
+            <polygon points="50,28 39.1,47 60.9,47" fill="#4A90E2"/>
+            <polygon points="39.1,47 60.9,47 76,74 24,74" fill="#1B5BA8"/>
+          </svg>
+          CimaSites
+        </a>
+        <p>Soluciones digitales a medida para negocios que quieren crecer. Webs, automatizaciones y Meta Ads.</p>
+      </div>
+      <div class="ft-links">
+        <div class="ft-col">
+          <h5>Soluciones</h5>
+          <a href="#servicios">Desarrollo web</a>
+          <a href="#servicios">Automatizaciones</a>
+          <a href="#servicios">Meta Ads</a>
+        </div>
+        <div class="ft-col">
+          <h5>Agencia</h5>
+          <a href="#nosotros">Quiénes somos</a>
+          <a href="https://wa.me/5491125449977?text=Hola%20CimaSites!%20Me%20gustar%C3%ADa%20ver%20su%20portfolio." target="_blank" rel="noopener">Pedir portfolio</a>
+          <a href="#contacto">Contacto</a>
+        </div>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <span>© <span id="year"></span> CimaSites. Todos los derechos reservados.</span>
+      <span>Hecho con foco en resultados.</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5491125449977?text=Hola%20CimaSites!%20Quiero%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+  <span class="tip">¿Hablamos?</span>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.821 11.821 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.59 5.355l-.999 3.648 3.909-1.302zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+</a>
+
+<script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ---------- nav scrolled state (toggle de clase, no animación por frame) ---------- */
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 24);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive:true });
+
+  /* ---------- mobile menu ---------- */
+  const burger = document.getElementById('burger');
+  const menu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    burger.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open);
+  });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    menu.classList.remove('open'); burger.classList.remove('open'); burger.setAttribute('aria-expanded', false);
+  }));
+
+  /* ---------- scroll reveal ---------- */
+  const revealEls = document.querySelectorAll('.reveal');
+  if (reduce) { revealEls.forEach(el => el.classList.add('in')); }
+  else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold:.18, rootMargin:'0px 0px -8% 0px' });
+    revealEls.forEach(el => io.observe(el));
+  }
+
+  /* ---------- contadores ---------- */
+  const counters = document.querySelectorAll('.count');
+  const animateCount = (el) => {
+    const to = +el.dataset.to;
+    if (reduce) { el.textContent = to; return; }
+    const dur = 1600, start = performance.now();
+    const tick = (now) => {
+      const p = Math.min((now - start) / dur, 1);
+      el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  const cio = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { animateCount(e.target); cio.unobserve(e.target); } });
+  }, { threshold:.6 });
+  counters.forEach(c => cio.observe(c));
+
+  /* ---------- marquee: duplicar para loop infinito sin saltos ---------- */
+  const mq = document.getElementById('marquee');
+  if (mq && !reduce) mq.innerHTML += mq.innerHTML;
+
+  /* ---------- efectos de puntero (gated: solo mouse fino, sin reduced-motion) ---------- */
+  const fine = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if (fine && !reduce) {
+    /* spotlight tarjetas */
+    document.querySelectorAll('.svc').forEach(card => {
+      card.addEventListener('pointermove', (ev) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (ev.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (ev.clientY - r.top) + 'px');
+      });
+    });
+
+    /* tilt 3D */
+    document.querySelectorAll('[data-tilt]').forEach(el => {
+      const max = 9;
+      el.addEventListener('pointermove', (ev) => {
+        const r = el.getBoundingClientRect();
+        const px = (ev.clientX - r.left) / r.width - .5;
+        const py = (ev.clientY - r.top) / r.height - .5;
+        el.style.transform = `rotateY(${px * max}deg) rotateX(${-py * max}deg) translateY(-4px)`;
+      });
+      el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+    });
+
+    /* botones magnéticos */
+    document.querySelectorAll('[data-magnetic]').forEach(btn => {
+      btn.addEventListener('pointermove', (ev) => {
+        const r = btn.getBoundingClientRect();
+        const x = (ev.clientX - r.left - r.width / 2) * .25;
+        const y = (ev.clientY - r.top - r.height / 2) * .35;
+        btn.style.transform = `translate(${x}px, ${y}px)`;
+      });
+      btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
+    });
+  }
+
+  /* ---------- formulario: envío DIRECTO a WhatsApp o mail (cero fricción) ---------- */
+  const form = document.getElementById('leadForm');
+  const chips = document.getElementById('svcChips');
+  let servicio = 'una web';
+  chips.addEventListener('click', (e) => {
+    const chip = e.target.closest('.chip');
+    if (!chip) return;
+    chips.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    servicio = chip.dataset.val;
+  });
+
+  const buildMessage = () => {
+    const nombre = form.name.value.trim() || 'Hola';
+    const msg = form.message.value.trim();
+    let t = `Hola CimaSites! Soy ${nombre}. Me interesa: ${servicio}.`;
+    if (msg) t += ` ${msg}`;
+    return t;
+  };
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.message.value.trim()) { form.message.focus(); return; }
+    const text = encodeURIComponent(buildMessage());
+    window.open(`https://wa.me/5491125449977?text=${text}`, '_blank', 'noopener');
+  });
+
+  document.getElementById('sendMail').addEventListener('click', () => {
+    const subject = encodeURIComponent(`Consulta web - ${servicio}`);
+    const body = encodeURIComponent(buildMessage());
+    window.location.href = `mailto:cimasitesorg@gmail.com?subject=${subject}&body=${body}`;
+  });
+</script>
+</body>
+</html>
